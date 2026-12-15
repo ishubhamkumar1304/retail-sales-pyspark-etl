@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Sales ETL | Sample Run</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#162437;background:#f3f6f8;line-height:1.55}*{box-sizing:border-box}
+body{margin:0}header{background:#102438;color:#fff;padding:3.5rem max(1rem,calc((100% - 68rem)/2));}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.07;margin:.5rem 0 1rem;letter-spacing:-.045em}header p{color:#c6d7e5;max-width:48rem}
+small{font-weight:700;letter-spacing:.07em;color:#94e0d1}main{max-width:70rem;margin:auto;padding:1.5rem 1rem 3rem}
+.grid,.cards{display:grid;gap:1rem}.cards{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-bottom:1rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr))}
+article,section,details{background:#fff;border:1px solid #dce5eb;border-radius:.8rem;padding:1.2rem 1.4rem}
+article span{display:block;color:#445a6c}article strong{display:block;font-size:1.75rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
+h2{font-size:1.15rem;margin:0 0 .7rem}table{width:100%;border-collapse:collapse}th,td{padding:.5rem 0;border-bottom:1px solid #e7edf1;text-align:left}
+tbody th{font-weight:500}td:last-child,thead th:last-child{text-align:right}ul{padding:0;margin:0;list-style:none}li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #e7edf1}li strong{color:#096450}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:700}pre{overflow:auto;background:#f2f5f7;padding:1rem;border-radius:.4rem}
+a{color:#e9fffa;text-underline-offset:.25em}nav{display:flex;gap:1.2rem;flex-wrap:wrap}a:focus-visible,summary:focus-visible{outline:2px solid #25977e;outline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+<small>PYSPARK · SPARK SQL · PARQUET</small>
+<h1>Retail Sales ETL</h1>
+<p>A saved local run using synthetic data. The pipeline validates orders, quarantines rejected rows and reconciles daily sales totals. This page displays the sample results.</p>
+<nav aria-label="Project resources"><a href="https://github.com/ishubhamkumar1304/retail-sales-pyspark-etl">GitHub source</a><a href="https://github.com/ishubhamkumar1304/retail-sales-pyspark-etl/blob/main/docs/runbook.md">Runbook</a><a href="https://github.com/ishubhamkumar1304/retail-sales-pyspark-etl/blob/main/docs/sample-run.json">Sample run JSON</a></nav>
+</header>
+<main>
+<div class="cards" aria-label="Run totals"><article><span>Input records</span><strong>11</strong></article><article><span>Accepted</span><strong>4</strong></article><article><span>Rejected</span><strong>7</strong></article><article><span>Reconciled revenue</span><strong>₹8,693.00</strong></article></div>
+<div class="grid">
+<section><h2>Reconciliation checks</h2><ul><li><span>Input count equals accepted plus rejected</span><strong>Passed</strong></li><li><span>Accepted count matches daily report</span><strong>Passed</strong></li><li><span>Accepted revenue matches daily report</span><strong>Passed</strong></li></ul></section>
+<section><h2>Rejection reasons</h2><table><thead><tr><th scope="col">Rule</th><th scope="col">Rows</th></tr></thead><tbody><tr><th scope="row">Duplicate order ID</th><td>2</td></tr><tr><th scope="row">Missing order ID</th><td>1</td></tr><tr><th scope="row">Invalid quantity</th><td>1</td></tr><tr><th scope="row">Unknown product</th><td>1</td></tr><tr><th scope="row">Invalid price</th><td>1</td></tr><tr><th scope="row">Invalid date</th><td>1</td></tr></tbody></table></section>
+</div>
+<details><summary>View recorded run details</summary><pre>{
+  &quot;input_rows&quot;: 11,
+  &quot;accepted_rows&quot;: 4,
+  &quot;rejected_rows&quot;: 7,
+  &quot;report_rows&quot;: 4,
+  &quot;detail_revenue&quot;: &quot;8693.00&quot;,
+  &quot;report_revenue&quot;: &quot;8693.00&quot;,
+  &quot;count_balanced&quot;: true,
+  &quot;report_count_balanced&quot;: true,
+  &quot;revenue_balanced&quot;: true,
+  &quot;run_id&quot;: &quot;20261215T180139-caac3a8d&quot;,
+  &quot;status&quot;: &quot;succeeded&quot;,
+  &quot;elapsed_seconds&quot;: 35.86,
+  &quot;reason_counts&quot;: {
+    &quot;MISSING_ORDER_ID&quot;: 1,
+    &quot;INVALID_QUANTITY&quot;: 1,
+    &quot;DUPLICATE_ORDER_ID&quot;: 2,
+    &quot;UNKNOWN_PRODUCT&quot;: 1,
+    &quot;INVALID_PRICE&quot;: 1,
+    &quot;INVALID_DATE&quot;: 1
+  }
+}</pre></details>
+</main>
+</body>
+</html>
